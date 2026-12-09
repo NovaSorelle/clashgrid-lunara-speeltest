@@ -1,0 +1,35 @@
+.boss-play-controls {
+  position: absolute;
+  z-index: 4;
+  inset: auto 2% max(5px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: .3rem;
+  justify-content: center;
+  align-items: center;
+}
+.boss-play-controls :is(button,select) {
+  min-height: 32px;
+  max-width: 46%;
+  border-radius: 12px;
+  padding: .2rem .55rem;
+  font-size: clamp(.62rem,2.4cqw,.78rem);
+  background: #2a143b;
+  color: #ffeab5;
+}
+.boss-play-controls button:disabled { opacity: .63; }
+.cell.support-hint .gem { outline: 2px solid #fff3ac; outline-offset: -2px; border-radius: 12px; }
+#result.boss-victory { margin-top: max(47svh, 255px); max-width: min(91%, 350px); }
+
+.game:has(.boss-play-controls :is(button:not([hidden]),select)) .boosters {
+  bottom: max(42px, calc(37px + env(safe-area-inset-bottom)));
+}
+.game:has(.boss-play-controls :is(button:not([hidden]),select)) .boosters .disc {
+  width: clamp(44px, 12cqw, 50px);
+}
+.water-dragon-game {
+  min-height: 0;
+  --boss-board-top: min(clamp(174px, 40svh, 380px), calc(100svh - 74.55cqw - 96px));
+}
+.water-dragon-game #message {
+  bottom: max(94px, calc(92px + env(safe-area-inset-bottom)));
+}

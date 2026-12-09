@@ -1,0 +1,24 @@
+.hud { top: max(7px, env(safe-area-inset-top), var(--game-safe-top, 0px)) }
+.boosters { bottom: max(6.7%, calc(max(env(safe-area-inset-bottom), var(--game-safe-bottom, 0px)) + 13px)) }
+@media (max-height: 680px) {
+  .boosters { bottom: max(5.5%, calc(max(env(safe-area-inset-bottom), var(--game-safe-bottom, 0px)) + 10px)) }
+}
+.goal .goal-symbol { color: #efc78d; font-size: clamp(18px, 6cqw, 29px); text-shadow: 0 0 8px #bd6bf7 }
+.cell[data-lesson="true"] img { filter: drop-shadow(0 0 4px #ffe2a0) brightness(1.22) }
+.route-exit { color: #ffe3a3 }
+#result[data-victory="true"] {
+  background: radial-gradient(ellipse at 50% 24%, #71478a, #36224b 55%, #1c132d 87%);
+  box-shadow: inset 0 0 0 2px #c0996245, 0 0 32px #c27deb6e, 0 15px 70px #100719;
+  border: 1.5px solid #e6b976;
+  padding: clamp(19px, 7vw, 36px);
+}
+.victory-stars { font-size: clamp(27px, 9vw, 44px); letter-spacing: .10em; color: #ffdf91; text-shadow: 0 0 16px #f7a350ba }
+.victory-stars:empty { display: none }
+.victory-reward { color: #ffe7c0; font-size: .86rem; margin: .65rem 0 1.1rem }
+@media (prefers-reduced-motion: no-preference) {
+  #result[open][data-victory="true"] .victory-stars { animation: moon-stars .48s cubic-bezier(.25,.55,.3,1) both }
+  @keyframes moon-stars {
+    from { transform: translateY(10px) scale(.8); opacity: .15; filter: brightness(1.5) }
+    to { transform: none; opacity: 1; filter: none }
+  }
+}
