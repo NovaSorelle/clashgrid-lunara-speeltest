@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13132c">
+  <meta name="clashgrid-build" content="2026.12.10-lunara-tijdelijke-mobiele-testdemo-publiek">
+  <link rel="icon" href="/clashgrid-lunara-speeltest/lunara-demo/lunara/v2/art/moon.webp">
+  <title>CLASHGRID · Lunara</title>
+  <link rel="preload" as="image" href="/clashgrid-lunara-speeltest/lunara-demo/testdemo/maantuinen.webp">
+  <link rel="stylesheet" href="/clashgrid-lunara-speeltest/lunara-demo/testdemo/menu.css">
+  <script type="module" src="/clashgrid-lunara-speeltest/lunara-demo/testdemo/menu.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <main id="hall" data-view="start">
+    <div class="night" aria-hidden="true"></div>
+    <div class="arch" aria-hidden="true"></div>
+    <div class="pilaster left" aria-hidden="true"></div>
+    <div class="pilaster right" aria-hidden="true"></div>
+    <div class="sconce left" aria-hidden="true"></div>
+    <div class="sconce right" aria-hidden="true"></div>
+    <section id="start" class="view" aria-labelledby="brand">
+      <header class="wordmark">
+        <img src="/clashgrid-lunara-speeltest/lunara-demo/lunara/v2/art/moon.webp" width="56" height="56" alt="">
+        <h1 id="brand">CLASHGRID</h1>
+      </header>
+      <div class="action">
+        <button id="play-demo" class="primary" type="button">Speel</button>
+      </div>
+    </section>
+    <section id="choose" class="view" aria-labelledby="character" hidden>
+      <button id="go-back" class="back" type="button" aria-label="Terug naar opstartscherm">‹</button>
+      <h2 class="room">Het Maandeck</h2>
+      <div class="display">
+        <div class="portrait"><img src="/clashgrid-lunara-speeltest/lunara-demo/testdemo/lunara.webp" width="392" height="392" alt=""></div>
+        <div class="podium" aria-hidden="true"></div>
+      </div>
+      <div class="action">
+        <h2 id="character">Lunara</h2>
+        <button id="select-lunara" class="primary" type="button">Speel met Lunara</button>
+      </div>
+    </section>
+    <section id="loading-demo" class="view" aria-labelledby="loading-title" hidden>
+      <div class="loading-panel">
+        <div class="crescent" aria-hidden="true"></div>
+        <ol class="stars" aria-hidden="true"><li>✦</li><li>✦</li><li>✦</li></ol>
+        <h2 id="loading-title">Naar de Maantuinen</h2>
+        <p id="load-status" role="status" aria-live="polite"></p>
+        <button id="retry" class="primary" type="button" hidden>Opnieuw proberen</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

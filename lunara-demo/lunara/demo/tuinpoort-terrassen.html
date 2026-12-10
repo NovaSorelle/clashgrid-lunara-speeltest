@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#20142d">
+  <meta name="clashgrid-build" content="2026.12.10-lunara-tijdelijke-mobiele-testdemo-publiek">
+  <title>CLASHGRID · Lunara · De Tuinpoort</title>
+  <link rel="stylesheet" href="../v2/royal.css">
+  <link rel="stylesheet" href="./route.css">
+  <link rel="stylesheet" href="./maanpoort/hof.css">
+  <style>.route-studio .intro { position: fixed; left: 50%; transform: translateX(-50%); pointer-events: none; }.route-studio #stations{display:flex;min-width:0;max-width:100%;overflow-x:auto;justify-content:flex-start;pointer-events:auto;scrollbar-width:thin;scrollbar-color:#ad834d transparent;touch-action:pan-x}.route-studio #stations button{flex:none}.route-studio .route{grid-template-columns:minmax(0,1fr) auto}</style>
+  <script type="importmap">{"imports":{"three":"/clashgrid-lunara-speeltest/lunara-demo/lib/three.module.min.js"}}</script>
+  <script src="/clashgrid-lunara-speeltest/lunara-demo/testdemo/storage.js"></script>
+  <script type="module" src="/clashgrid-lunara-speeltest/lunara-demo/testdemo/wereld-start.js" onerror="parent.postMessage({type:'lunara-testdemo',phase:'error'},location.origin)"></script>
+<style>.cg-render-recovery:not([hidden]){position:fixed;inset:auto 0 0;margin:0;padding:1rem;z-index:10000;background:#211431;color:#fff4e0;text-align:center;pointer-events:none}</style><style>
+#arrival-passage:not([hidden]){position:fixed;inset:0;z-index:90;pointer-events:none}
+#arrival-video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .125s}
+#arrival-video.show{opacity:1}
+#arrival-skip{position:absolute;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem;pointer-events:auto}
+#arrival-skip,#arrival-replay,#gate-skip{padding:.65rem .95rem;color:#fff4ce;background:#30213f;border:1px solid #dabc82;border-radius:20px}
+#gate-skip:not([hidden]){position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem;z-index:91}
+.viewport.gate-cinematic .intro,.route-studio:has(.gate-cinematic) .mast,.route-studio:has(.gate-cinematic) .route{visibility:hidden}
+#arrival-replay:not([hidden]){position:fixed;top:max(10.3rem,20%);right:.65rem;z-index:32}
+.viewport.cinematic .intro,.route-studio:has(.cinematic) .mast,.route-studio:has(.cinematic) .route,body.anchor-capture .mast,body.anchor-capture .intro,body.anchor-capture .route,body.anchor-capture #arena-deuren,body.anchor-capture #arrival-replay,body.anchor-capture .render-diagnostics-mark,body.anchor-capture button:not(#arrival-skip){visibility:hidden}
+</style></head>
+<body data-maanpoort-afwerking data-tuinpoort-terrassen data-ruimtelijke-wereld="8" data-mobiele-stabilisatie data-iphone-eindproef data-lunara-route data-maanpoort data-tuinroute data-koningsroute data-vaste-volgcamera data-volgafstand="3.43" data-volghoogte="2.12" data-volgblik=".95" data-volgkader-referentie data-lunara-renroute data-tuinpoort-kwaliteit data-twintig data-world-core="/clashgrid-lunara-speeltest/lunara-demo/lunara/demo/finish/wereld-overgang.json" data-travel-profiles data-oeverplaatsing data-mobiele-renderer data-stabiele-renderer data-gedeeld-puzzelbeeld data-renderherstel data-wereldbudget data-core-engineering>
+  <main class="studio route-studio">
+    <header class="mast">
+      <a href="" class="brand" aria-label="CLASHGRID · Lunara"><img src="../v2/art/moon.webp" alt=""><span>CLASHGRID<small>Lunara</small></span></a>
+      <div class="world-tools">
+        <div class="world-wallet"><img src="../v2/art/amethyst.webp" alt=""><output id="route-treasure"></output></div>
+        <button id="world-settings-open" class="world-medal" type="button" aria-label="Instellingen" aria-haspopup="dialog" disabled><img src="./maanpoort/instellingen.webp" alt=""></button>
+      </div>
+      <nav class="world-navigation" aria-label="Navigatie in de tuin">
+        <button id="camera-mode" type="button" aria-label="Tuinoverzicht" disabled>
+          <img src="./maanpoort/overzicht.webp" alt=""><span class="camera-caption">Overzicht</span>
+        </button>
+      </nav>
+    </header>
+    <section class="viewport" aria-label="De Betoverde Maantuinen">
+      <div id="view"></div>
+      <div class="intro"><h1 id="scene-title">De Betoverde <span>Maantuinen</span></h1></div>
+      <button hidden id="arena-deuren" type="button" aria-pressed="false" style="position:fixed;top:max(7.5rem,15%);right:.65rem;z-index:32;border:1px solid #dabc82;border-radius:20px;padding:.65rem .95rem;background:#30213f;color:#fff4ce;font:600 14px system-ui">Open de Maanpoort</button>
+      <div id="arrival-passage" hidden><video id="arrival-video" playsinline muted></video><button id="arrival-skip" hidden type="button">Intro overslaan</button></div>
+      <button id="gate-skip" type="button" hidden>Poortscène overslaan</button>
+      <button id="arrival-replay" hidden type="button">Bekijk de ontmoeting opnieuw</button>
+      <p class="loading" id="loading" role="status">Lunara en de tuinen laden…</p>
+    </section>
+    <footer class="route">
+      <div class="route-title"><strong id="arrival" role="status"></strong></div>
+      <div id="stations" aria-label="Levelplatforms"></div>
+      <div class="route-actions">
+        <button id="play" class="court-start" type="button" disabled>Speel level 1 <span class="start-arrow" aria-hidden="true">▸</span></button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="level-prep" aria-labelledby="prep-number prep-name">
+    <div class="prep-surface">
+      <div class="prep-frame" aria-hidden="true"></div>
+      <button type="button" id="prep-close" aria-label="Sluiten">×</button>
+      <header class="prep-heading">
+        <p id="prep-number"></p>
+        <div id="prep-stars"></div>
+        <h2 id="prep-name"></h2>
+      </header>
+      <section class="prep-objectives" aria-labelledby="prep-objective-title">
+        <h3 id="prep-objective-title">Doel van dit level</h3>
+        <ul id="prep-goals"></ul>
+        <p class="prep-budget"><span id="prep-limit"></span></p>
+      </section>
+      <section class="prep-boosters" aria-labelledby="prep-boost-title">
+        <h3 id="prep-boost-title">Kies je startboosters</h3>
+        <div id="prep-items"></div>
+        <p id="prep-hint" aria-live="polite"></p>
+      </section>
+      <button type="button" id="prep-start" class="court-start"><span>Start level <span class="start-arrow" aria-hidden="true">▸</span></span></button>
+    </div>
+  </dialog>
+  <dialog id="world-settings" aria-labelledby="world-settings-title">
+    <form method="dialog" class="settings-surface">
+      <h2 id="world-settings-title">Instellingen</h2>
+      <label><input name="sound" type="checkbox"> Effectgeluid</label>
+      <label>Effectvolume <input name="effectsVolume" type="range" min="0" max="1" step=".01"></label>
+      <label>Muziek in het Puzzelhof <input name="musicVolume" type="range" min="0" max="1" step=".01"></label>
+      <label><input name="haptics" type="checkbox"> Trillen bij impact</label>
+      <label><input name="reduced" type="checkbox"> Minder beweging en lichtflitsen</label>
+      <button class="court-start" type="submit">Verder spelen <span class="start-arrow" aria-hidden="true">▸</span></button>
+    </form>
+  </dialog>
+  <div id="puzzle-stage" hidden></div>
+  <div id="moon-passage" role="status" hidden>
+    <div class="moon-seal" aria-hidden="true"><img src="../v2/art/moon.webp" alt=""></div>
+    <strong id="passage-title"></strong>
+  </div>
+</body>
+</html>
