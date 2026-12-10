@@ -7,6 +7,10 @@ const status = document.querySelector('#load-status');
 const stars = [...document.querySelectorAll('.stars li')];
 const panels = [...hall.querySelectorAll('.view')];
 const worldUrl = '/clashgrid-lunara-speeltest/lunara-demo/lunara/demo/tuinpoort-terrassen.html';
+const turntable = document.querySelector('#turntable');
+const portraitStatus = document.querySelector('#portrait-status');
+const turnHint = document.querySelector('#turn-hint');
+const loadingGarden = document.querySelector('#loading-demo .garden');
 const messages = [
   'Lunara wordt voorbereid…',
   'De eerste route wordt geladen…',
@@ -17,11 +21,46 @@ const messages = [
 let frame;
 let limit;
 let timing;
+let turntableRequest;
+
+function prepareGarden(garden) {
+  if (!garden.getAttribute('src')) garden.src = garden.dataset.src;
+}
+
+function stopTurntable() {
+  turntableRequest?.abort();
+  turntableRequest = undefined;
+  turnHint.hidden = true;
+}
+
+function prepareTurntable() {
+  if (turntableRequest) return;
+  const request = new AbortController();
+  turntableRequest = request;
+  portraitStatus.textContent = 'Lunara wordt klaargezet…';
+  portraitStatus.hidden = false;
+  prepareGarden(loadingGarden);
+  void import('./turntable.js').then(({makeTurntable})=>{
+    if (!request.signal.aborted) return makeTurntable(turntable,request.signal);
+  }).then(()=>{
+    if (request.signal.aborted) return;
+    portraitStatus.hidden = true;
+    turnHint.hidden = false;
+  }).catch(error=>{
+    if (request.signal.aborted) return;
+    console.error(error);
+    portraitStatus.textContent = 'De 3D-weergave kon niet laden.';
+  });
+}
 
 function show(view, focus) {
   hall.dataset.view = view === 'loading-demo' ? 'loading' : view;
   for (const panel of panels) panel.hidden = panel.id !== view;
   hall.hidden = false;
+  const garden = document.getElementById(view)?.querySelector('.garden[data-src]');
+  if (garden) prepareGarden(garden);
+  if (view === 'choose') prepareTurntable();
+  else stopTurntable();
   focus?.focus({preventScroll: true});
 }
 
@@ -122,4 +161,8 @@ const restored = history.state?.lunaraDemo;
 history.replaceState({lunaraDemo: restored ?? 'start'}, '', '/clashgrid-lunara-speeltest/lunara-demo/');
 if (restored === 'game') launch();
 else if (restored === 'choose') show('choose');
+window.addEventListener('pagehide',stopTurntable);
+window.addEventListener('pageshow',()=>{
+  if (hall.dataset.view === 'choose') prepareTurntable();
+});
 performance.mark('demo-instap-bedienbaar');
