@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl" data-held="Ravi">
+<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><script>(()=>{const n=Number(new URLSearchParams(location.search).get("lantern"));if(!(self!==top&&Number.isInteger(n)&&n>=1&&n<=499&&location.search==='?lantern='+n+'&gebied=tuinpoort&editie=twintig&puzzel=campagne-'+String(n).padStart(3,'0'))){window.stop();location.replace("/clashgrid-lunara-speeltest/testers/")}})()</script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d122c">
+  <title>Puzzelhof · CLASHGRID</title>
+  <link rel="stylesheet" href="./game.css">
+  <link rel="stylesheet" href="./maanpoort-uitleg.css">
+  
+  <script defer src="/clashgrid-lunara-speeltest/testers/Ravi/clashgrid-powerups.min.js"></script>
+  <script defer src="/clashgrid-lunara-speeltest/testers/Ravi/clashgrid-engine.min.js"></script>
+  <script type="module" src="/clashgrid-lunara-speeltest/testers/Ravi/bord.min.js"></script>
+<link rel="stylesheet" href="/clashgrid-lunara-speeltest/testers/Ravi/lib/campagne/balans.css"></head>
+<body>
+  <main class="game" aria-label="Puzzelhof match-3">
+    <header class="hud" aria-label="Levelinformatie">
+      <div class="level plate">
+        <h1>Level 12</h1>
+        <div id="stars" aria-label="Drie sterren beschikbaar"><span>☆</span><span>☆</span><span>☆</span></div>
+      </div>
+      <div class="medallion" aria-label="Resterende zetten">
+        <img src="../v2/art/moon.webp" alt="">
+        <span class="moves"><strong id="moves">26</strong><span> zetten</span></span>
+      </div>
+      <div id="goals" class="goals plate" aria-label="Leveldoelen"></div>
+      <button id="settings" class="disc settings" type="button" aria-label="Instellingen">⚙</button>
+    </header>
+
+    <div id="lunara" class="lunara" aria-label="Lunara"></div>
+    <section class="board-shell" aria-label="Speelbord">
+      <div class="frame" aria-hidden="true"></div>
+      <div id="board" class="board"></div>
+    </section>
+    <output id="message" aria-live="polite"></output>
+    <div id="boosters" class="boosters" aria-label="Boosters"></div>
+
+    <dialog id="menu" class="plate">
+      <h2>Instellingen</h2>
+      <div class="feedback-settings">
+        <label><input id="booster-sound" type="checkbox"> Effectgeluid</label>
+        <label>Effectvolume <input id="effectsVolume" type="range" min="0" max="1" step=".01"></label>
+        <label>Muziekvolume <input id="musicVolume" type="range" min="0" max="1" step=".01"></label>
+        <label><input id="booster-haptics" type="checkbox"> Trillen bij impact</label>
+        <label><input id="reduced-effects" type="checkbox"> Minder beweging en lichtflitsen</label>
+      </div>
+      <button id="restart" class="plate" type="button">Opnieuw spelen</button>
+      <form method="dialog"><button class="plate">Verder spelen</button></form>
+    </dialog>
+    <dialog id="result" class="plate">
+      <h2 id="result-title"></h2>
+      <button id="replay" class="plate" type="button">Opnieuw spelen</button>
+    </dialog>
+  </main>
+</body>
+</html>

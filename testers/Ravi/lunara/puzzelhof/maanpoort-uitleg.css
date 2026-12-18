@@ -1,0 +1,80 @@
+.maanpoort-uitleg {
+  box-sizing: border-box;
+  width: min(91vw, 370px);
+  max-width: none;
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: clamp(14px, 4vw, 22px);
+  text-align: start;
+  color: #fff4e3;
+  background: linear-gradient(160deg, #34204d, #21152f 60%);
+  box-shadow: 0 16px 48px #10081cd9, inset 0 0 0 3px #f4cd811f;
+}
+.maanpoort-uitleg::backdrop { background: #100819b5; }
+.maanpoort-uitleg-hert {
+  display: block;
+  width: 100%;
+  height: clamp(64px, 15dvh, 118px);
+  object-fit: contain;
+  object-position: center 26%;
+}
+.maanpoort-uitleg h2 {
+  margin: 3px 0 15px;
+  color: #ffe2a8;
+  text-align: center;
+  font-size: clamp(23px, 6vw, 29px);
+}
+.maanpoort-uitleg-regels {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.maanpoort-uitleg-regel { display: grid; grid-template-columns: 27px 1fr; gap: 8px; }
+.maanpoort-uitleg-teken {
+  text-align: center;
+  color: #f2c477;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.maanpoort-uitleg-tekst { font-size: clamp(.91rem, 3.9vw, 1rem); line-height: 1.37; }
+.maanpoort-uitleg-tekst strong { display: block; margin-bottom: 2px; color: #ffe2a8; }
+.maanpoort-uitleg-acties { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-top: 20px; }
+.maanpoort-uitleg-acties button {
+  min-height: 46px;
+  margin: 0;
+  padding: 7px;
+  font: 600 1rem system-ui, sans-serif;
+}
+.maanpoort-uitleg-acties .maanpoort-uitleg-speel { background: #f4d893; color: #2a1835; }
+.maanpoort-uitleg button:focus-visible, .maanpoort-uitleg-open:focus-visible {
+  outline: 2px solid #fff4ce;
+  outline-offset: 3px;
+}
+.maanpoort-uitleg-open {
+  margin: .25rem auto 0;
+  min-height: 44px;
+  min-width: 60px;
+  border-radius: 9px;
+  pointer-events: auto;
+}
+.maanpoort-schade {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 27%;
+  padding: 2px 6px;
+  white-space: nowrap;
+  color: #fff3cc;
+  background: #422654;
+  border: 1px solid #e6bd77;
+  border-radius: 9px;
+  font-size: .83rem;
+  font-weight: 700;
+}
+@media (max-height: 620px) {
+  .maanpoort-uitleg-hert { height: 66px; }
+  .maanpoort-uitleg-regels { gap: 8px; }
+  .maanpoort-uitleg-acties { margin-top: 12px; }
+}

@@ -1,0 +1,433 @@
+{
+  "campagne-001": {
+    "name": "De Tuinpoort",
+    "source": {
+      "level": 1,
+      "title": "De Eerste Vonk"
+    },
+    "rows": [
+      "5055424",
+      "5533532",
+      "4505312",
+      "3453401",
+      "0055014",
+      "5315110",
+      "0503225"
+    ],
+    "goals": [
+      {
+        "kind": "color",
+        "target": 14,
+        "color": 5
+      }
+    ],
+    "ice": {},
+    "opening": [
+      32,
+      22
+    ],
+    "lesson": "Veeg de twee gemarkeerde stenen om. Zoek daarna zelf je volgende match.",
+    "moves": 8,
+    "seed": 3097,
+    "id": "campagne-001"
+  },
+  "campagne-002": {
+    "name": "Het Rozenperistilium",
+    "source": {
+      "level": 2,
+      "title": "De Kleine Kamer"
+    },
+    "rows": [
+      "5130312",
+      "3511401",
+      "3205012",
+      "1350321",
+      "0441342",
+      "4030122",
+      "2230323"
+    ],
+    "goals": [
+      {
+        "kind": "color",
+        "target": 12,
+        "color": 4
+      }
+    ],
+    "ice": {},
+    "opening": [
+      35,
+      36
+    ],
+    "lesson": "Vier rozenkwartsbloesems op een rij maken een lichtsteen. Probeer de gemarkeerde wissel.",
+    "moves": 11,
+    "seed": 3480,
+    "id": "campagne-002"
+  },
+  "campagne-003": {
+    "source": {
+      "level": 3,
+      "title": "Het Groene Pad"
+    },
+    "rows": [
+      "3313101",
+      "4334400",
+      "1440415",
+      "5304050",
+      "0150341",
+      "5410115",
+      "1104545"
+    ],
+    "goals": [
+      {
+        "kind": "lineMade",
+        "target": 1
+      }
+    ],
+    "ice": {},
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3,
+      1
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 12,
+    "seed": 3863,
+    "name": "Het Hof van de Maansikkel",
+    "id": "campagne-003"
+  },
+  "campagne-004": {
+    "source": {
+      "level": 4,
+      "title": "Vier vonken"
+    },
+    "rows": [
+      "1401040",
+      "4344541",
+      "3440433",
+      "5534405",
+      "1011055",
+      "3403303",
+      "0114014"
+    ],
+    "goals": [
+      {
+        "kind": "lineMade",
+        "target": 1
+      },
+      {
+        "kind": "color",
+        "target": 9,
+        "color": 4
+      }
+    ],
+    "ice": {},
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3,
+      1
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 12,
+    "seed": 4246,
+    "name": "De Lantaarnallée",
+    "id": "campagne-004"
+  },
+  "campagne-005": {
+    "source": {
+      "level": 5,
+      "title": "De Open Zaal"
+    },
+    "rows": [
+      "0040433",
+      "4540341",
+      "1033443",
+      "1104454",
+      "5350354",
+      "0351310",
+      "5414400"
+    ],
+    "goals": [
+      {
+        "kind": "score",
+        "target": 9000
+      }
+    ],
+    "ice": {},
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3,
+      1
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 15,
+    "seed": 4629,
+    "name": "Het Fluisterprieel",
+    "id": "campagne-005"
+  },
+  "campagne-006": {
+    "source": {
+      "level": 6,
+      "title": "Het Eerste IJs"
+    },
+    "rows": [
+      "0340405",
+      "4504305",
+      "4505340",
+      "5454054",
+      "3055443",
+      "5430504",
+      "0445454"
+    ],
+    "goals": [
+      {
+        "kind": "ice",
+        "target": 1
+      }
+    ],
+    "ice": {
+      "21": 1
+    },
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3
+    ],
+    "opening": [
+      32,
+      22
+    ],
+    "lesson": "Wissel de twee gemarkeerde stenen. Eén treffer breekt het dunne ijs.",
+    "moves": 12,
+    "seed": 5012,
+    "name": "De Amethistloggia",
+    "id": "campagne-006"
+  },
+  "campagne-007": {
+    "source": {
+      "level": 7,
+      "title": "Dooiplek"
+    },
+    "rows": [
+      "5435344",
+      "3504400",
+      "3340355",
+      "0330503",
+      "5453443",
+      "4353350",
+      "5304543"
+    ],
+    "goals": [
+      {
+        "kind": "ice",
+        "target": 3
+      }
+    ],
+    "ice": {
+      "21": 1,
+      "24": 1,
+      "44": 1
+    },
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 13,
+    "seed": 5395,
+    "name": "De Zilveren Berceau",
+    "id": "campagne-007"
+  },
+  "campagne-008": {
+    "source": {
+      "level": 8,
+      "title": "IJssporen"
+    },
+    "rows": [
+      "5504033",
+      "0345435",
+      "5440454",
+      "4054033",
+      "3355400",
+      "5330045",
+      "3440355"
+    ],
+    "goals": [
+      {
+        "kind": "ice",
+        "target": 4
+      }
+    ],
+    "ice": {
+      "24": 1,
+      "33": 1,
+      "44": 1,
+      "53": 1
+    },
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 15,
+    "seed": 5778,
+    "name": "Het Sterrenterras",
+    "id": "campagne-008"
+  },
+  "campagne-009": {
+    "source": {
+      "level": 9,
+      "title": "De Rijpvloer"
+    },
+    "rows": [
+      "3053451",
+      "0345100",
+      "3051105",
+      "0305534",
+      "1543550",
+      "3145400",
+      "0114144"
+    ],
+    "goals": [
+      {
+        "kind": "ice",
+        "target": 5
+      }
+    ],
+    "ice": {
+      "12": 1,
+      "23": 1,
+      "35": 1,
+      "43": 1,
+      "56": 1
+    },
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3,
+      1
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 15,
+    "seed": 6161,
+    "name": "Het Rozenkabinet",
+    "id": "campagne-009"
+  },
+  "campagne-010": {
+    "source": {
+      "level": 10,
+      "title": "Het Winterplein"
+    },
+    "rows": [
+      "3141330",
+      "4410030",
+      "1353144",
+      "5415013",
+      "5340044",
+      "3140551",
+      "4331153"
+    ],
+    "goals": [
+      {
+        "kind": "ice",
+        "target": 6
+      }
+    ],
+    "ice": {
+      "11": 1,
+      "32": 1,
+      "33": 1,
+      "34": 1,
+      "35": 1,
+      "56": 1
+    },
+    "block": {},
+    "initialLocks": 0,
+    "colors": [
+      0,
+      5,
+      4,
+      3,
+      1
+    ],
+    "opening": null,
+    "lesson": "",
+    "moves": 17,
+    "seed": 6544,
+    "name": "De Gouden Galerij",
+    "id": "campagne-010"
+  },
+  "campagne-011": {
+    "source": {
+      "level": 11,
+      "title": "De Eerste Ketting"
+    },
+    "rows": [
+      "4403440",
+      "0045543",
+      "4505335",
+      "0453034",
+      "4550540",
+      "5400354",
+      "4034535"
+    ],
+    "goals": [
+      {
+        "kind": "locks",
+        "target": 2
+      }
+    ],
+    "ice": {},
+    "block": {
+      "21": "chain",
+      "44": "chain"
+    },
+    "initialLocks": 2,
+    "colors": [
+      0,
+      5,
+      4,
+      3
+    ],
+    "opening": [
+      32,
+      22
+    ],
+    "lesson": "Neem de geketende steen op in de gemarkeerde match. De steen zelf blijft liggen.",
+    "moves": 12,
+    "seed": 6927,
+    "name": "De Kroonbelvedère",
+    "id": "campagne-011"
+  }
+}

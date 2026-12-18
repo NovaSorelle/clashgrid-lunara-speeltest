@@ -1,0 +1,262 @@
+{
+  "build": "2026.12.12.1-R3",
+  "fps": 30,
+  "rootMotion": false,
+  "forwardGLTF": [
+    0,
+    0,
+    1
+  ],
+  "mouthForwardLocal": [
+    0,
+    1,
+    0
+  ],
+  "sockets": [
+    "Socket_Mouth",
+    "Socket_Head",
+    "Socket_Chest",
+    "Socket_Wing.L",
+    "Socket_Wing.R",
+    "Socket_Ground"
+  ],
+  "clips": {
+    "Idle_Grounded": {
+      "seconds": 4.0,
+      "frames": 120,
+      "loop": true,
+      "next": [
+        "Idle_Grounded",
+        "LookAround",
+        "WingSpread",
+        "Roar",
+        "TakeOff",
+        "WaterAttack_Charge",
+        "Hit_Reaction",
+        "HeavyHit_Reaction",
+        "Defeat",
+        "Victory_Threat"
+      ],
+      "events": {},
+      "support": [
+        0,
+        120
+      ],
+      "blendSeconds": 0.12
+    },
+    "LookAround": {
+      "seconds": 4.933333333333334,
+      "frames": 148,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {},
+      "support": [
+        0,
+        148
+      ],
+      "blendSeconds": 0.12
+    },
+    "WingSpread": {
+      "seconds": 2.8333333333333335,
+      "frames": 85,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {
+        "reveal": 30
+      },
+      "support": [
+        0,
+        85
+      ],
+      "blendSeconds": 0.12
+    },
+    "Roar": {
+      "seconds": 2.933333333333333,
+      "frames": 88,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {
+        "voice": 28
+      },
+      "support": [
+        0,
+        88
+      ],
+      "blendSeconds": 0.12
+    },
+    "TakeOff": {
+      "seconds": 1.7333333333333334,
+      "frames": 52,
+      "loop": false,
+      "next": [
+        "Flight_Loop",
+        "Hover_Loop"
+      ],
+      "events": {
+        "lift": 31
+      },
+      "support": [
+        0,
+        31
+      ],
+      "blendSeconds": 0.12
+    },
+    "Flight_Loop": {
+      "seconds": 1.0666666666666667,
+      "frames": 32,
+      "loop": true,
+      "next": [
+        "Flight_Loop",
+        "Hover_Loop",
+        "Land"
+      ],
+      "events": {},
+      "support": null,
+      "blendSeconds": 0.12
+    },
+    "Hover_Loop": {
+      "seconds": 2.4,
+      "frames": 72,
+      "loop": true,
+      "next": [
+        "Hover_Loop",
+        "Flight_Loop",
+        "Land"
+      ],
+      "events": {},
+      "support": null,
+      "blendSeconds": 0.12
+    },
+    "Land": {
+      "seconds": 2.1333333333333333,
+      "frames": 64,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {
+        "touch": 22
+      },
+      "support": [
+        22,
+        64
+      ],
+      "blendSeconds": 0.12
+    },
+    "WaterAttack_Charge": {
+      "seconds": 1.7333333333333334,
+      "frames": 52,
+      "loop": false,
+      "next": [
+        "WaterAttack_Release"
+      ],
+      "events": {
+        "aura": 23
+      },
+      "support": [
+        0,
+        52
+      ],
+      "blendSeconds": 0.12
+    },
+    "WaterAttack_Release": {
+      "seconds": 2.1333333333333333,
+      "frames": 64,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {
+        "jet": 5,
+        "cut": 30
+      },
+      "support": [
+        0,
+        64
+      ],
+      "blendSeconds": 0.12
+    },
+    "Hit_Reaction": {
+      "seconds": 0.7666666666666667,
+      "frames": 23,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {
+        "impact": 0
+      },
+      "support": [
+        0,
+        23
+      ],
+      "blendSeconds": 0.12
+    },
+    "HeavyHit_Reaction": {
+      "seconds": 1.4666666666666666,
+      "frames": 44,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {
+        "impact": 0
+      },
+      "support": [
+        0,
+        44
+      ],
+      "blendSeconds": 0.12
+    },
+    "Defeat": {
+      "seconds": 3.1333333333333333,
+      "frames": 94,
+      "loop": false,
+      "next": [
+        "Retreat"
+      ],
+      "events": {},
+      "support": [
+        0,
+        94
+      ],
+      "blendSeconds": 0.12
+    },
+    "Retreat": {
+      "seconds": 2.7333333333333334,
+      "frames": 82,
+      "loop": false,
+      "next": [
+        "Flight_Loop"
+      ],
+      "events": {
+        "lift": 60
+      },
+      "support": [
+        0,
+        60
+      ],
+      "blendSeconds": 0.12
+    },
+    "Victory_Threat": {
+      "seconds": 4.266666666666667,
+      "frames": 128,
+      "loop": false,
+      "next": [
+        "Idle_Grounded"
+      ],
+      "events": {},
+      "support": [
+        0,
+        128
+      ],
+      "blendSeconds": 0.12
+    }
+  }
+}

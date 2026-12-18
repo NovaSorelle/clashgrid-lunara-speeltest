@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><script>(()=>{const n=Number(new URLSearchParams(location.search).get("lantern"));if(!(!location.search)){window.stop();location.replace("/clashgrid-lunara-speeltest/testers/")}})()</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#113968"><meta name="clashgrid-build" content="2026.12.18-master-opt-v1">
+<title>CLASHGRID · Ravi &amp; Lunara</title>
+<link rel="preload" as="image" href="laden.png" fetchpriority="high">
+<style>body{margin:0;background:linear-gradient(#0e4376,#e9bd89);height:100dvh;overflow:hidden}#opening{display:block;width:100%;height:100%;object-fit:contain}</style>
+<link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script><link rel="preload" as="fetch" href="/clashgrid-lunara-speeltest/testers/hof.png" crossorigin><link rel="preload" as="fetch" href="/clashgrid-lunara-speeltest/testers/keuze.png" crossorigin></head>
+<body data-scene="laden">
+<div id="sky"></div><div id="veilig"></div>
+<main id="stage">
+<section id="hof" hidden aria-label="Hoofdmenu">
+<div class="land"></div>
+<button id="options" aria-label="Instellingen" aria-haspopup="dialog"></button>
+<button id="play" aria-label="Spelen"></button>
+<button id="characters" aria-label="Karakters"></button>
+</section>
+<section id="keuze" hidden aria-label="Kies je karakter">
+<div class="land"></div>
+<button id="back" aria-label="Terug naar het homescherm"></button>
+<button class="card" id="Ravi" aria-label="Ravi" aria-pressed="true"><span class="portrait"></span><span class="foot"></span><span class="tick"></span></button>
+<button class="card" id="Lunara" aria-label="Lunara" aria-pressed="false"><span class="portrait"></span><span class="foot"></span><span class="tick"></span></button>
+<button id="enter" aria-label="Spelen"></button>
+</section>
+<section id="laden" aria-label="CLASHGRID laden"><img id="opening" src="laden.png" fetchpriority="high" alt="Ravi en Lunara bij het paleis">
+<div id="track" role="progressbar" aria-label="Laden" aria-valuenow="0"><div id="gold"></div></div></section>
+</main>
+<dialog id="settings" aria-labelledby="st"><form method="dialog">
+<button class="seal" aria-label="Sluiten">×</button><h1 id="st">Instellingen</h1>
+<label>Muziek <output for="music"></output><input id="music" type="range" min="0" max="100"></label>
+<label>Geluidseffecten <output for="fx"></output><input id="fx" type="range" min="0" max="100"></label>
+<label>Alles dempen<input id="mute" type="checkbox"></label>
+<label id="feel" hidden>Trillingen<input id="vibrate" type="checkbox"></label>
+</form></dialog>
+<aside id="oops" hidden role="alert"><p></p><button>Opnieuw proberen</button></aside>
+</body></html>
